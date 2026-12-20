@@ -14,7 +14,8 @@ pipeline {
     }
 
     stage('Test') {
-        agent { docker { image 'node:22-alpine'; reuseNode true; args '-e HOME=/tmp -e npm_config_cache=/tmp/.npm' } }
+      agent { docker { image 'node:22-alpine'; reuseNode true; args '-e HOME=/tmp -e npm_config_cache=/tmp/.npm' } }
+      steps {
         sh 'npm ci'
         sh 'npm test'
       }
@@ -55,9 +56,3 @@ pipeline {
     failure { echo 'Pipeline failed - deployment skipped.' }
   }
 }
-
-
-
-
-
-
