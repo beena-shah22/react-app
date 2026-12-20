@@ -14,8 +14,7 @@ pipeline {
     }
 
     stage('Test') {
-      agent { docker { image 'node:22-alpine'; reuseNode true } }
-      steps {
+        agent { docker { image 'node:22-alpine'; reuseNode true; args '-e HOME=/tmp -e npm_config_cache=/tmp/.npm' } }
         sh 'npm ci'
         sh 'npm test'
       }
