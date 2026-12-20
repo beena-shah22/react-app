@@ -1,4 +1,3 @@
-beena@DESKTOP-MRSJH6B:~/react-app$ cat ~/react-app/Jenkinsfile
 pipeline {
   agent any
 
@@ -57,7 +56,7 @@ pipeline {
     failure { echo 'Pipeline failed - deployment skipped.' }
   }
 }
-beena@DESKTOP-MRSJH6B:~/react-app$
+
 
 
 
